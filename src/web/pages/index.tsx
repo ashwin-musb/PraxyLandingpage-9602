@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 
 // Asset paths
 const LOGO_PLAIN = "./b410fb24-613a-4b49-9715-bc63abde36c6.png";
-const LOGO_WITH_TAGLINE = "./fc2f7f8b-4ccd-4d6e-849d-c0e769b7496f.png";
 const VIDEO_ANIMATION = "./9ed78f3e-e99f-45c1-a3f3-48154d28c334.mp4";
 
 // Practice arena data
@@ -50,13 +49,6 @@ const COMING_SOON = [
   { icon: "📈", title: "Financial Modeling", status: "Planned" },
   { icon: "🎤", title: "Pitch Perfect", status: "Planned" },
   { icon: "📊", title: "SQL for PMs", status: "Gathering Interest" },
-];
-
-const HOW_IT_WORKS = [
-  { step: "01", icon: "📖", title: "Learn", description: "Bite-sized visual concepts. No boring lectures." },
-  { step: "02", icon: "🎯", title: "Practice", description: "Real scenarios with real company data." },
-  { step: "03", icon: "✅", title: "Get Feedback", description: "Instant, personalized. Zero judgment." },
-  { step: "04", icon: "📈", title: "Level Up", description: "Track progress. Earn badges. Build confidence." },
 ];
 
 const WHY_PRAXY = [
@@ -161,20 +153,20 @@ function Index() {
           </div>
           
           {/* Right Column */}
-          <div className="order-1 lg:order-2 flex flex-col items-center gap-6 animate-fade-in animate-delay-300">
-            <video 
-              src={VIDEO_ANIMATION}
-              autoPlay 
-              loop 
-              muted 
-              playsInline
-              className="w-full max-w-md rounded-2xl shadow-2xl shadow-charcoal/10"
-            />
-            <img 
-              src={LOGO_WITH_TAGLINE} 
-              alt="Praxy - AI Study Buddy" 
-              className="h-16 lg:h-20"
-            />
+          <div className="order-1 lg:order-2 flex flex-col items-center animate-fade-in animate-delay-300">
+            <div className="relative w-full max-w-md">
+              {/* Video with diffuse edges */}
+              <div className="video-diffuse">
+                <video 
+                  src={VIDEO_ANIMATION}
+                  autoPlay 
+                  loop 
+                  muted 
+                  playsInline
+                  className="w-full"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -182,7 +174,7 @@ function Index() {
       {/* Social Proof Bar */}
       <section className="h-[60px] bg-white flex items-center justify-center border-y border-charcoal/10">
         <p className="text-sm font-medium text-charcoal/70 text-center px-6">
-          Built for B-school students & aspirants • Real company data from Tesla, Zomato, Stripe • Powered by AI
+          Built for B-school students & aspirants • Real company data with 100+ examples • Powered by AI
         </p>
       </section>
 
@@ -366,66 +358,172 @@ function Index() {
             Learning that actually sticks
           </h2>
           
-          {/* Desktop Timeline */}
-          <div className="hidden lg:flex items-start justify-between relative">
-            {/* Connecting Line */}
-            <div className="absolute top-12 left-[12%] right-[12%] h-0.5 border-t-2 border-dashed border-coral/40" />
+          {/* Desktop Circular Layout */}
+          <div className="hidden lg:block relative max-w-2xl mx-auto">
+            {/* Circular connecting line */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-[400px] h-[400px] rounded-full border-2 border-dashed border-coral/30" />
+            </div>
             
-            {HOW_IT_WORKS.map((step, idx) => (
-              <div key={idx} className="flex flex-col items-center text-center w-1/4 relative z-10">
+            {/* Center text */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center z-10 bg-white rounded-full w-40 h-40 flex flex-col items-center justify-center">
+                <span className="text-4xl mb-1">🔄</span>
+                <span className="text-charcoal/60 text-sm font-medium">Continuous</span>
+                <span className="text-charcoal/60 text-sm font-medium">Learning</span>
+              </div>
+            </div>
+            
+            {/* Cycle nodes positioned around the circle */}
+            <div className="relative h-[500px]">
+              {/* Learn - Top */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center text-center group">
+                <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center text-4xl border-4 border-coral shadow-lg shadow-coral/20 group-hover:scale-110 transition-transform">
+                  📖
+                </div>
                 <span 
-                  className="text-coral font-bold text-2xl mb-2"
+                  className="text-coral font-bold text-lg mt-3"
                   style={{ fontFamily: "var(--font-space)" }}
                 >
-                  {step.step}
+                  01
                 </span>
-                <div className="w-20 h-20 bg-cream rounded-full flex items-center justify-center text-4xl mb-4 border-4 border-coral/20">
-                  {step.icon}
-                </div>
                 <h4 
-                  className="text-xl font-bold text-charcoal"
+                  className="text-lg font-bold text-charcoal"
                   style={{ fontFamily: "var(--font-nunito)" }}
                 >
-                  {step.title}
+                  Learn
                 </h4>
-                <p className="text-charcoal/60 text-sm mt-2 max-w-[200px]">
-                  {step.description}
+                <p className="text-charcoal/60 text-sm mt-1 max-w-[150px]">
+                  Bite-sized visual concepts. No boring lectures.
                 </p>
+                {/* Arrow to right */}
+                <div className="absolute top-12 -right-16 text-coral text-2xl animate-pulse">→</div>
               </div>
-            ))}
+              
+              {/* Practice - Right */}
+              <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-4 flex flex-col items-center text-center group">
+                <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center text-4xl border-4 border-teal shadow-lg shadow-teal/20 group-hover:scale-110 transition-transform">
+                  🎯
+                </div>
+                <span 
+                  className="text-teal font-bold text-lg mt-3"
+                  style={{ fontFamily: "var(--font-space)" }}
+                >
+                  02
+                </span>
+                <h4 
+                  className="text-lg font-bold text-charcoal"
+                  style={{ fontFamily: "var(--font-nunito)" }}
+                >
+                  Practice
+                </h4>
+                <p className="text-charcoal/60 text-sm mt-1 max-w-[150px]">
+                  Real scenarios with real company data.
+                </p>
+                {/* Arrow to bottom */}
+                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 text-teal text-2xl animate-pulse rotate-90">→</div>
+              </div>
+              
+              {/* Get Feedback - Bottom */}
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center text-center group">
+                <p className="text-charcoal/60 text-sm mb-1 max-w-[150px]">
+                  Instant, personalized. Zero judgment.
+                </p>
+                <h4 
+                  className="text-lg font-bold text-charcoal"
+                  style={{ fontFamily: "var(--font-nunito)" }}
+                >
+                  Get Feedback
+                </h4>
+                <span 
+                  className="text-yellow font-bold text-lg mb-3"
+                  style={{ fontFamily: "var(--font-space)" }}
+                >
+                  03
+                </span>
+                <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center text-4xl border-4 border-yellow shadow-lg shadow-yellow/20 group-hover:scale-110 transition-transform">
+                  ✅
+                </div>
+                {/* Arrow to left */}
+                <div className="absolute top-12 -left-16 text-yellow text-2xl animate-pulse rotate-180">→</div>
+              </div>
+              
+              {/* Level Up - Left */}
+              <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-4 flex flex-col items-center text-center group">
+                <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center text-4xl border-4 border-mint shadow-lg shadow-mint/20 group-hover:scale-110 transition-transform">
+                  📈
+                </div>
+                <span 
+                  className="text-mint font-bold text-lg mt-3"
+                  style={{ fontFamily: "var(--font-space)" }}
+                >
+                  04
+                </span>
+                <h4 
+                  className="text-lg font-bold text-charcoal"
+                  style={{ fontFamily: "var(--font-nunito)" }}
+                >
+                  Level Up
+                </h4>
+                <p className="text-charcoal/60 text-sm mt-1 max-w-[150px]">
+                  Track progress. Earn badges. Build confidence.
+                </p>
+                {/* Arrow to top */}
+                <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-mint text-2xl animate-pulse -rotate-90">→</div>
+              </div>
+            </div>
           </div>
           
-          {/* Mobile Timeline */}
-          <div className="lg:hidden space-y-8">
-            {HOW_IT_WORKS.map((step, idx) => (
-              <div key={idx} className="flex items-start gap-4">
-                <div className="flex flex-col items-center">
-                  <span 
-                    className="text-coral font-bold text-lg"
-                    style={{ fontFamily: "var(--font-space)" }}
-                  >
-                    {step.step}
-                  </span>
-                  <div className="w-14 h-14 bg-cream rounded-full flex items-center justify-center text-2xl border-4 border-coral/20">
-                    {step.icon}
+          {/* Mobile Circular Layout - Vertical with cycle indicator */}
+          <div className="lg:hidden">
+            <div className="relative pl-8">
+              {/* Continuous loop indicator line */}
+              <div className="absolute left-[27px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-coral via-teal via-yellow to-mint" />
+              
+              {/* Loop arrow at top */}
+              <div className="absolute -top-2 left-[19px] text-coral text-lg">↓</div>
+              
+              {/* Steps */}
+              <div className="space-y-10">
+                {[
+                  { step: "01", icon: "📖", title: "Learn", description: "Bite-sized visual concepts. No boring lectures.", color: "coral", borderColor: "border-coral", textColor: "text-coral" },
+                  { step: "02", icon: "🎯", title: "Practice", description: "Real scenarios with real company data.", color: "teal", borderColor: "border-teal", textColor: "text-teal" },
+                  { step: "03", icon: "✅", title: "Get Feedback", description: "Instant, personalized. Zero judgment.", color: "yellow", borderColor: "border-yellow", textColor: "text-yellow" },
+                  { step: "04", icon: "📈", title: "Level Up", description: "Track progress. Earn badges. Build confidence.", color: "mint", borderColor: "border-mint", textColor: "text-mint" },
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-4">
+                    <div className={`w-14 h-14 bg-cream rounded-full flex items-center justify-center text-2xl border-4 ${item.borderColor} shrink-0 shadow-lg`}>
+                      {item.icon}
+                    </div>
+                    <div className="pt-2">
+                      <span 
+                        className={`${item.textColor} font-bold text-sm`}
+                        style={{ fontFamily: "var(--font-space)" }}
+                      >
+                        {item.step}
+                      </span>
+                      <h4 
+                        className="text-lg font-bold text-charcoal"
+                        style={{ fontFamily: "var(--font-nunito)" }}
+                      >
+                        {item.title}
+                      </h4>
+                      <p className="text-charcoal/60 text-sm mt-1">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                  {idx < HOW_IT_WORKS.length - 1 && (
-                    <div className="w-0.5 h-16 border-l-2 border-dashed border-coral/40" />
-                  )}
-                </div>
-                <div className="pt-6">
-                  <h4 
-                    className="text-lg font-bold text-charcoal"
-                    style={{ fontFamily: "var(--font-nunito)" }}
-                  >
-                    {step.title}
-                  </h4>
-                  <p className="text-charcoal/60 text-sm mt-1">
-                    {step.description}
-                  </p>
-                </div>
+                ))}
               </div>
-            ))}
+              
+              {/* Loop back indicator */}
+              <div className="mt-6 flex items-center gap-2 ml-2">
+                <div className="w-10 h-10 bg-coral/10 rounded-full flex items-center justify-center text-lg">
+                  🔄
+                </div>
+                <span className="text-charcoal/60 text-sm font-medium">Then repeat — every cycle makes you stronger</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -189,3 +189,31 @@
   border-style: solid;
   border-color: #FF6B6B transparent transparent transparent;
 }
+
+/* Video diffuse effect - blends edges into background */
+.video-diffuse {
+  position: relative;
+  mask-image: radial-gradient(
+    ellipse 90% 85% at center,
+    black 40%,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 85% at center,
+    black 40%,
+    transparent 75%
+  );
+}
+
+.video-diffuse::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    var(--color-cream) 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
