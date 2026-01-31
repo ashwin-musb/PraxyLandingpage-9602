@@ -52,7 +52,7 @@ const COMING_SOON = [
 ];
 
 const WHY_PRAXY = [
-  { icon: "🏢", title: "Real Company Data", description: "Practice with actual Tesla, Zomato, and Stripe data — not made-up textbook examples." },
+  { icon: "🏢", title: "AI that coaches", description: "Praxy starts with scenarios and quizzes you, answers your questions, and adapts to your pace." },
   { icon: "🤖", title: "AI That Teaches", description: "Praxy explains concepts in plain English, answers your questions, and adapts to your pace." },
   { icon: "🌙", title: "Always Available", description: "2 AM before an interview? Praxy's ready. Practice whenever you need, as much as you need." },
 ];
@@ -558,7 +558,7 @@ function Index() {
           />
           <div className="praxy-gradient text-white p-8 rounded-2xl relative speech-bubble">
             <p className="text-lg leading-relaxed font-medium">
-              "I'm not here to judge you. I'm here to help you get better. Every wrong answer is just another step toward getting it right. Let's practice!"
+              "I'm not here to judge you. My goal is to help you get comfortable with picking up any topic and acing them through practice sessions.
             </p>
           </div>
         </div>
@@ -583,7 +583,7 @@ function Index() {
                 key={idx}
                 className="border-2 border-coral text-coral px-6 py-3 rounded-full font-semibold hover:bg-coral hover:text-white transition-all hover:scale-[1.02]"
               >
-                {arena.title} →
+                {idx === 1 ? "Get to the Bottom" : `${arena.title} →`}
               </button>
             ))}
           </div>
