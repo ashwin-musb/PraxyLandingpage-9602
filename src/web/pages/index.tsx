@@ -365,15 +365,6 @@ function Index() {
               <div className="w-[400px] h-[400px] rounded-full border-2 border-dashed border-coral/30" />
             </div>
             
-            {/* Center text */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center z-10 bg-white rounded-full w-40 h-40 flex flex-col items-center justify-center">
-                <span className="text-4xl mb-1">🔄</span>
-                <span className="text-charcoal/60 text-sm font-medium">Continuous</span>
-                <span className="text-charcoal/60 text-sm font-medium">Learning</span>
-              </div>
-            </div>
-            
             {/* Cycle nodes positioned around the circle */}
             <div className="relative h-[500px]">
               {/* Learn - Top */}
