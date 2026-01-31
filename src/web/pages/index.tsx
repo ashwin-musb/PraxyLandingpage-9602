@@ -53,7 +53,7 @@ const COMING_SOON = [
 
 const WHY_PRAXY = [
   { icon: "🏢", title: "He coaches you", description: "Praxy starts with sceanarios, reasons with you to understand your learning style and helps you find your strong areas " },
-  { icon: "🤖", title: "AI That Teaches", description: "Praxy explains concepts in plain English, answers your questions, and adapts to your pace." },
+  { icon: "🤖", title: "Relatable Data", description: "Paste URLs, upload documents, or choose from 1000+ preloaded real-world data sets for easy learning." },
   { icon: "🌙", title: "Always Available", description: "2 AM before an interview? Praxy's ready. Practice whenever you need, as much as you need." },
 ];
 
@@ -359,14 +359,101 @@ function Index() {
           </h2>
           
           {/* Desktop Circular Layout */}
-          <div className="hidden lg:block relative max-w-2xl mx-auto">
-            {/* Circular connecting line */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-[400px] h-[400px] rounded-full border-2 border-dashed border-coral/30" />
-            </div>
+          <div className="hidden lg:block relative max-w-3xl mx-auto">
+            {/* SVG Circle with integrated arrows */}
+            <svg 
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px]"
+              viewBox="0 0 420 420"
+              fill="none"
+            >
+              {/* Define arrow markers */}
+              <defs>
+                <marker
+                  id="arrowCoral"
+                  markerWidth="12"
+                  markerHeight="12"
+                  refX="6"
+                  refY="6"
+                  orient="auto"
+                >
+                  <path d="M2,2 L10,6 L2,10 L4,6 Z" fill="#FF6B6B" />
+                </marker>
+                <marker
+                  id="arrowTeal"
+                  markerWidth="12"
+                  markerHeight="12"
+                  refX="6"
+                  refY="6"
+                  orient="auto"
+                >
+                  <path d="M2,2 L10,6 L2,10 L4,6 Z" fill="#2A9D8F" />
+                </marker>
+                <marker
+                  id="arrowYellow"
+                  markerWidth="12"
+                  markerHeight="12"
+                  refX="6"
+                  refY="6"
+                  orient="auto"
+                >
+                  <path d="M2,2 L10,6 L2,10 L4,6 Z" fill="#FFD166" />
+                </marker>
+                <marker
+                  id="arrowMint"
+                  markerWidth="12"
+                  markerHeight="12"
+                  refX="6"
+                  refY="6"
+                  orient="auto"
+                >
+                  <path d="M2,2 L10,6 L2,10 L4,6 Z" fill="#06D6A0" />
+                </marker>
+              </defs>
+              
+              {/* Arc segments with arrows - clockwise from top */}
+              {/* Top to Right (Learn → Practice) - Coral */}
+              <path
+                d="M 210 40 A 170 170 0 0 1 370 180"
+                stroke="#FF6B6B"
+                strokeWidth="3"
+                strokeDasharray="8 6"
+                fill="none"
+                markerEnd="url(#arrowCoral)"
+              />
+              
+              {/* Right to Bottom (Practice → Get Feedback) - Teal */}
+              <path
+                d="M 380 210 A 170 170 0 0 1 250 375"
+                stroke="#2A9D8F"
+                strokeWidth="3"
+                strokeDasharray="8 6"
+                fill="none"
+                markerEnd="url(#arrowTeal)"
+              />
+              
+              {/* Bottom to Left (Get Feedback → Level Up) - Yellow */}
+              <path
+                d="M 170 375 A 170 170 0 0 1 40 240"
+                stroke="#FFD166"
+                strokeWidth="3"
+                strokeDasharray="8 6"
+                fill="none"
+                markerEnd="url(#arrowYellow)"
+              />
+              
+              {/* Left to Top (Level Up → Learn) - Mint */}
+              <path
+                d="M 40 180 A 170 170 0 0 1 170 45"
+                stroke="#06D6A0"
+                strokeWidth="3"
+                strokeDasharray="8 6"
+                fill="none"
+                markerEnd="url(#arrowMint)"
+              />
+            </svg>
             
             {/* Cycle nodes positioned around the circle */}
-            <div className="relative h-[500px]">
+            <div className="relative h-[520px]">
               {/* Learn - Top */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center text-center group">
                 <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center text-4xl border-4 border-coral shadow-lg shadow-coral/20 group-hover:scale-110 transition-transform">
@@ -387,12 +474,10 @@ function Index() {
                 <p className="text-charcoal/60 text-sm mt-1 max-w-[150px]">
                   Bite-sized visual concepts. No boring lectures.
                 </p>
-                {/* Arrow to right */}
-                <div className="absolute top-12 -right-16 text-coral text-2xl animate-pulse">→</div>
               </div>
               
               {/* Practice - Right */}
-              <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-4 flex flex-col items-center text-center group">
+              <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-8 flex flex-col items-center text-center group">
                 <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center text-4xl border-4 border-teal shadow-lg shadow-teal/20 group-hover:scale-110 transition-transform">
                   🎯
                 </div>
@@ -411,8 +496,6 @@ function Index() {
                 <p className="text-charcoal/60 text-sm mt-1 max-w-[150px]">
                   Real scenarios with real company data.
                 </p>
-                {/* Arrow to bottom */}
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 text-teal text-2xl animate-pulse rotate-90">→</div>
               </div>
               
               {/* Get Feedback - Bottom */}
@@ -435,12 +518,10 @@ function Index() {
                 <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center text-4xl border-4 border-yellow shadow-lg shadow-yellow/20 group-hover:scale-110 transition-transform">
                   ✅
                 </div>
-                {/* Arrow to left */}
-                <div className="absolute top-12 -left-16 text-yellow text-2xl animate-pulse rotate-180">→</div>
               </div>
               
               {/* Level Up - Left */}
-              <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-4 flex flex-col items-center text-center group">
+              <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-8 flex flex-col items-center text-center group">
                 <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center text-4xl border-4 border-mint shadow-lg shadow-mint/20 group-hover:scale-110 transition-transform">
                   📈
                 </div>
@@ -459,8 +540,14 @@ function Index() {
                 <p className="text-charcoal/60 text-sm mt-1 max-w-[150px]">
                   Track progress. Earn badges. Build confidence.
                 </p>
-                {/* Arrow to top */}
-                <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-mint text-2xl animate-pulse -rotate-90">→</div>
+              </div>
+              
+              {/* Center cycle indicator */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center">
+                <div className="w-20 h-20 bg-gradient-to-br from-coral/10 to-teal/10 rounded-full flex items-center justify-center">
+                  <span className="text-3xl">🔄</span>
+                </div>
+                <span className="text-charcoal/50 text-xs mt-2 font-medium">Repeat</span>
               </div>
             </div>
           </div>
