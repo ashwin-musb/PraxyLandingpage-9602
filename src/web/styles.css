@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Praxy Custom Theme */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Praxy Colors */
+  --color-coral: #FF6B6B;
+  --color-teal: #2A9D8F;
+  --color-yellow: #FFD166;
+  --color-mint: #06D6A0;
+  --color-charcoal: #264653;
+  --color-cream: #FDF8F3;
+  --color-charcoal-dark: #1a3a47;
+  
+  /* shadcn compatibility */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Fonts */
+  --font-nunito: "Nunito", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #FDF8F3;
+  --foreground: #264653;
+  --card: #ffffff;
+  --card-foreground: #264653;
+  --popover: #ffffff;
+  --popover-foreground: #264653;
+  --primary: #FF6B6B;
+  --primary-foreground: #ffffff;
+  --secondary: #2A9D8F;
+  --secondary-foreground: #ffffff;
+  --muted: #F5F0EB;
+  --muted-foreground: #264653b3;
+  --accent: #FFD166;
+  --accent-foreground: #264653;
+  --destructive: #FF6B6B;
+  --border: #26465320;
+  --input: #26465320;
+  --ring: #2A9D8F;
+  --chart-1: #FF6B6B;
+  --chart-2: #2A9D8F;
+  --chart-3: #FFD166;
+  --chart-4: #06D6A0;
+  --chart-5: #264653;
+  --sidebar: #FDF8F3;
+  --sidebar-foreground: #264653;
+  --sidebar-primary: #FF6B6B;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2A9D8F;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #26465320;
+  --sidebar-ring: #2A9D8F;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-cream text-charcoal;
+    font-family: var(--font-inter);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-nunito);
+  }
+}
+
+/* Praxy Gradient */
+.praxy-gradient {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FFD166 100%);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-500 { animation-delay: 0.5s; }
+.animate-delay-600 { animation-delay: 0.6s; }
+.animate-delay-700 { animation-delay: 0.7s; }
+
+/* Smooth transitions */
+.transition-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.transition-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FDF8F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26465340;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #26465360;
+}
+
+/* Speech bubble arrow */
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 20px 20px 0 20px;
+  border-style: solid;
+  border-color: #FF6B6B transparent transparent transparent;
+}
