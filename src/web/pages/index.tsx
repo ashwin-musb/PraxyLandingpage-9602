@@ -52,7 +52,7 @@ const COMING_SOON = [
 ];
 
 const WHY_PRAXY = [
-  { icon: "🏢", title: "AI that coaches", description: "Praxy starts with scenarios and quizzes you, answers your questions, and adapts to your pace." },
+  { icon: "🏢", title: "He coaches you", description: "Praxy starts with sceanarios, reasons with you to understand your learning style and helps you find your strong areas " },
   { icon: "🤖", title: "AI That Teaches", description: "Praxy explains concepts in plain English, answers your questions, and adapts to your pace." },
   { icon: "🌙", title: "Always Available", description: "2 AM before an interview? Praxy's ready. Practice whenever you need, as much as you need." },
 ];
